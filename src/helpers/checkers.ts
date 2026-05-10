@@ -8,7 +8,8 @@ type ReviewAuthorAssociation = NonNullable<GitHubPullRequestReviewState["author_
 const COLLABORATOR_REVIEW_ASSOCIATIONS: ReviewAuthorAssociation[] = ["COLLABORATOR", "MEMBER", "OWNER"];
 
 function isHumanUser(user: { type?: string | null } | null | undefined) {
-  return user?.type !== "Bot";
+  if (!user) return false;
+  return user.type !== "Bot";
 }
 
 export function isCollaborative(data: Readonly<IssueActivity>) {
