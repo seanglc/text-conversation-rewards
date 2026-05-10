@@ -5,7 +5,7 @@ import type { IssueActivity } from "../../src/issue-activity";
 type User = {
   id: number;
   login: string;
-  type?: string;
+  type?: "User" | "Bot";
 };
 
 const author = { id: 1, login: "author" };
@@ -40,7 +40,7 @@ function createActivity({
   closedBy?: User;
   issueAssignee?: User;
   linkedIssueAuthor?: User;
-  events?: unknown[];
+  events?: IssueActivity["events"];
   reviews?: GitHubPullRequestReviewState[];
   requestedReviewers?: User[];
 }) {
